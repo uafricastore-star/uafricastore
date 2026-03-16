@@ -1130,8 +1130,27 @@
 
 <script>
 // ── CONFIG ──
-const SHEET_ID = '1l3aOj3K-B7lI4IXD3_LfmxkBuP4-V_jZ-MUf4FOzwNQ';
 const WHATSAPP_NUMBER = '255753126285';
+
+// ── BIDHAA ZETU ──
+const BIDHAA_DATA = [
+  { jina: 'Smart TV 43" – 4K Android UHD', bei: 480000, aina: 'Televisheni', picha: 'tv1.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 50" – 4K Android UHD', bei: 650000, aina: 'Televisheni', picha: 'tv1.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 55" – 4K Android UHD', bei: 780000, aina: 'Televisheni', picha: 'tv2.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 65" – 4K Android UHD', bei: 999999, aina: 'Televisheni', picha: 'tv3.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 75" – 4K Android UHD', bei: 1420000, aina: 'Televisheni', picha: 'tv3.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 85" – 4K Android UHD', bei: 2600000, aina: 'Televisheni', picha: 'tv3.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 95" – 4K Android UHD', bei: 4200000, aina: 'Televisheni', picha: 'tv3.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' },
+  { jina: 'Smart TV 100" – 4K Android UHD', bei: 6300000, aina: 'Televisheni', picha: 'tv3.jpg',
+    maelezo: 'Brands: HISENSE | LG | SONY | SAMSUNG | TCL | SHARP | XIAOMI | SKYWORTH | HAIER\n\n✅ Smart TV Original 100% | ✅ 4K Android UHD | ✅ Netflix, YouTube, Play Store | ✅ Picha safi Sharp Smooth | ✅ Bei nafuu kuliko soko | 📦 Delivery siku 21' }
+];
 
 // ── STATE ──
 let allProducts = [];
@@ -1141,43 +1160,13 @@ let currentProduct = null;
 let deferredPrompt = null;
 let activeCategory = 'all';
 
-// ── FETCH PRODUCTS ──
-async function loadProducts() {
-  try {
-    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
-    const res = await fetch(url);
-    const text = await res.text();
-    const json = JSON.parse(text.substring(47).slice(0, -2));
-    const cols = json.table.cols.map(c => (c.label || '').toLowerCase().trim());
-    const rows = json.table.rows;
-
-    allProducts = rows.map(row => {
-      const obj = {};
-      cols.forEach((col, i) => {
-        const cell = row.c[i];
-        obj[col] = cell ? (cell.v !== null ? cell.v : cell.f || '') : '';
-      });
-      return obj;
-    }).filter(p => {
-      const vis = String(p['inaonekana'] || '').toLowerCase().trim();
-      return vis === 'ndiyo' || vis === 'yes' || vis === 'true' || vis === '1';
-    });
-
-    buildCategories();
-    filterCategory(null, 'all');
-    updateProductCount();
-
-    document.getElementById('totalProductsCount').textContent = allProducts.length;
-  } catch (e) {
-    document.getElementById('productsGrid').innerHTML = `
-      <div style="grid-column:1/-1">
-        <div class="empty-wrap">
-          <div class="empty-icon">⚠️</div>
-          <div class="empty-title">Tatizo la kupakia</div>
-          <div class="empty-sub">Hakikisha uko mtandaoni kisha reload</div>
-        </div>
-      </div>`;
-  }
+// ── LOAD PRODUCTS ──
+function loadProducts() {
+  allProducts = BIDHAA_DATA;
+  buildCategories();
+  filterCategory(null, 'all');
+  updateProductCount();
+  document.getElementById('totalProductsCount').textContent = allProducts.length;
 }
 
 function buildCategories() {
