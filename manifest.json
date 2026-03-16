@@ -1,0 +1,26 @@
+{
+  "name": "U-AFRICA STORE",
+  "short_name": "U-AFRICA",
+  "description": "Bidhaa Bora Kutoka China Moja Kwa Moja Tanzania",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#E8611A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/E8611A/ffffff?text=UA",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/E8611A/ffffff?text=UA",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "lifestyle"],
+  "lang": "sw"
+}
